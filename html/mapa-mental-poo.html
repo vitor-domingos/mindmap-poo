@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa Mental: POO com Java</title>
+    <style>
+        /* --- ESTILIZAÇÃO DA PÁGINA --- */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #333;
+        }
+
+        h1 {
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+
+        p.subtitle {
+            color: #7f8c8d;
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+        }
+
+        /* Container do Mapa */
+        .map-box {
+            background-color: #ffffff;
+            width: 95%;
+            max-width: 1600px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            padding: 20px;
+            overflow: auto; /* Permite rolagem se o mapa for grande */
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Ajustes para o gráfico ficar centralizado */
+        .mermaid {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Legenda simples */
+        .legend {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            font-size: 0.85rem;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .c1 { background-color: #0277bd; } /* Fundamentos */
+        .c2 { background-color: #f9a825; } /* Classes/Objetos */
+        .c3 { background-color: #c62828; } /* Pilares */
+        .c4 { background-color: #2e7d32; } /* GUI/Dados */
+
+    </style>
+</head>
+<body>
+
+    <h1>Programação Orientada a Objetos</h1>
+    <p class="subtitle">Mapa mental baseado no material didático (Unidades 1, 2 e 4)</p>
+
+    <div class="legend">
+        <div class="legend-item"><div class="dot c1"></div>Unidade 1: Lógica Java</div>
+        <div class="legend-item"><div class="dot c2"></div>Unidade 2: Conceitos Básicos</div>
+        <div class="legend-item"><div class="dot c3"></div>Unidade 2: Pilares POO</div>
+        <div class="legend-item"><div class="dot c4"></div>Unidade 4: Aplicação Real</div>
+    </div>
+
+    <div class="map-box">
+        <div class="mermaid">
+            mindmap
+              root((Java & POO))
+                
+                %% --- UNIDADE 1: FUNDAMENTOS ---
+                (Fundamentos e Lógica)
+                  Ambiente
+                    JDK e JRE
+                    Máquina Virtual JVM
+                    Compilação Bytecode
+                  Tipos de Dados
+                    Primitivos int/double/boolean
+                    Classe String
+                    Variáveis vs Constantes
+                  Estruturas de Controle
+                    Condicionais if/switch
+                    Repetição for/while/do-while
+                  Arrays
+                    Vetores Unidimensional
+                    Matrizes Multidimensional
+
+                %% --- UNIDADE 2: CONCEITOS BÁSICOS ---
+                (Conceitos de Objetos)
+                  Classe
+                    Definição O Molde
+                    Atributos Características
+                    Métodos Comportamentos
+                    Construtores
+                  Objeto
+                    Definição A Instância
+                    Palavra chave new
+                  UML
+                    Diagrama de Casos de Uso
+                    Diagrama de Classes
+                  Coleções
+                    ArrayList
+                    Iterator e Loops
+
+                %% --- UNIDADE 2: PILARES DA POO ---
+                (Os 4 Pilares da POO)
+                  Encapsulamento
+                    Visibilidade Public/Private/Protected
+                    Getters e Setters
+                    Segurança de dados
+                  Herança
+                    Palavra chave extends
+                    Reutilização de código
+                    Superclasse e Subclasse
+                  Polimorfismo
+                    Sobrecarga Mesma classe/parâmetros diferentes
+                    Sobrescrita Override/Herança
+                  Abstração
+                    Classes Abstratas
+                    Interfaces implements
+                  ::icon(fa fa-book)
+                  Composição
+                    Relação Tem um
+                    Objetos dentro de objetos
+
+                %% --- UNIDADE 4: PRÁTICA ---
+                (Prática e Banco de Dados)
+                  Tratamento de Erros
+                    Exceções Exceptions
+                    Try / Catch / Finally
+                    Throws
+                  Interface Gráfica
+                    Pacote javax.swing
+                    JFrame e JPanel
+                    Componentes Botão/Texto/Label
+                    Eventos Listeners
+                  Banco de Dados
+                    JDBC Conexão Java
+                    Connection e DriverManager
+                    Statement SQL
+                    ResultSet Dados
+                    Padrão DAO Data Access Object
+        </div>
+    </div>
+
+    <!-- SCRIPT DO MERMAID -->
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'base',
+            securityLevel: 'loose',
+            mindmap: {
+                useMaxWidth: false,
+            },
+            themeVariables: {
+                primaryColor: '#e3f2fd',
+                primaryTextColor: '#000',
+                primaryBorderColor: '#1565c0',
+                lineColor: '#546e7a',
+                fontFamily: 'Segoe UI'
+            }
+        });
+    </script>
+
+</body>
+</html>
